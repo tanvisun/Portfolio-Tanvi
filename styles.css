@@ -1900,11 +1900,18 @@ body.lumos-dark .nav-link {
 /* Hidden until the owl drops it off */
 .prophet-card.pre-delivery {
     opacity: 0;
+    translate: 0 -70px;
 }
 
 .prophet-card.delivered {
     opacity: 1;
-    transition: opacity 0.35s ease;
+    translate: 0 0;
+    transition: opacity 0.25s ease, translate 0.5s cubic-bezier(0.5, 0, 0.9, 0.6);
+}
+
+/* must outrank .delivered, or the unfurl snaps instead of animating */
+.prophet-card.delivered.unfolding {
+    transition: transform 1.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.6s ease;
 }
 
 /* Lifted-corner illusion on hover, like the page is about to be turned */
@@ -1926,29 +1933,46 @@ body.lumos-dark .nav-link {
     height: 30px;
 }
 
-/* Owl courier delivering the paper */
+/* Owl courier: a real wingbeat (18 frames cut from green-screen footage) flown across the hero */
 .owl-courier {
     position: absolute;
-    top: 42%;
+    top: 22%;
     left: 50%;
-    width: 58px;
-    height: 58px;
+    width: min(340px, 86vw);
+    aspect-ratio: 520 / 487;
     opacity: 0;
     z-index: 60;
     pointer-events: none;
-    transform: translate(-380px, -140px) scale(0.55) rotate(-10deg);
+}
+
+.owl-wings {
+    width: 100%;
+    height: 100%;
+    background: url('assets/owl-flap.webp?v=1') 0 0 / 1800% 100% no-repeat;
+    filter: drop-shadow(0 14px 10px rgba(30, 18, 6, 0.35));
 }
 
 .owl-courier.flying {
-    animation: owl-flight 2.1s cubic-bezier(0.45, 0, 0.4, 1) forwards;
+    animation: owl-flight 4s linear forwards;
 }
 
+.owl-courier.flying .owl-wings {
+    animation: owl-flap 0.72s steps(18, jump-none) infinite;
+}
+
+@keyframes owl-flap {
+    from { background-position: 0 0; }
+    to { background-position: 100% 0; }
+}
+
+/* far away -> swoops in -> hovers to drop the paper -> climbs away */
 @keyframes owl-flight {
-    0% { transform: translate(-380px, -140px) scale(0.55) rotate(-10deg); opacity: 0; }
-    12% { opacity: 1; }
-    45% { transform: translate(-23px, -10px) scale(0.85) rotate(2deg); opacity: 1; }
-    58% { transform: translate(-23px, -10px) scale(0.85) rotate(2deg); opacity: 1; }
-    100% { transform: translate(340px, -170px) scale(0.5) rotate(14deg); opacity: 0; }
+    0% { transform: translate(-50%, -50%) translate(-34vw, -26vh) scale(0.12); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.5, 0.4, 1); }
+    8% { opacity: 1; }
+    42% { transform: translate(-50%, -50%) translate(0, 0) scale(1); animation-timing-function: ease-in-out; }
+    62% { transform: translate(-50%, -50%) translate(0, -14px) scale(1.05); animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.6); }
+    88% { opacity: 1; }
+    100% { transform: translate(-50%, -50%) translate(46vw, -62vh) scale(0.35); opacity: 0; }
 }
 
 /* Living wizarding photograph: a very occasional, subtle shimmer */
@@ -2136,15 +2160,15 @@ body.lumos-dark .nav-link {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
+    gap: 12px;
     margin-top: 1rem;
     color: #1a0f06;
     opacity: 0.7;
 }
 
 .prophet-icon {
-    width: 20px;
-    height: 20px;
+    width: 28px;
+    height: 28px;
     flex-shrink: 0;
 }
 
@@ -2168,4 +2192,14 @@ body.lumos-dark .nav-link {
     .hero-top-title .hero-title {
         font-size: 1.5rem;
     }
+}
+
+.contact-method a {
+    color: inherit;
+    overflow-wrap: anywhere;
+}
+
+.contact-method a:hover,
+.contact-method a:focus-visible {
+    text-decoration: underline;
 }

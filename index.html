@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tanvi Sawant - Data Visualization Portfolio</title>
-    <link rel="stylesheet" href="styles.css?v=36">
+    <title>Tanvi Sawant - Software Engineer Portfolio</title>
+    <link rel="stylesheet" href="styles.css?v=37">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
@@ -66,7 +66,7 @@
         <svg width="0" height="0" style="position:absolute" aria-hidden="true">
             <filter id="paperCrumple" x="-40%" y="-40%" width="180%" height="180%">
                 <feTurbulence type="fractalNoise" baseFrequency="0.018 0.035" numOctaves="3" seed="7" result="noise"></feTurbulence>
-                <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G">
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="80" xChannelSelector="R" yChannelSelector="G">
                     <animate id="crumpleAnim" attributeName="scale" from="80" to="0" dur="1.4s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1"></animate>
                 </feDisplacementMap>
             </filter>
@@ -74,29 +74,9 @@
 
         <div class="hero-container">
             <div class="hero-content-center">
-                <svg class="owl-courier" id="owlCourier" viewBox="0 0 100 100" aria-hidden="true">
-                    <path d="M28 45 C10 38 2 50 4 62 C14 60 24 55 30 48 Z" fill="#5c4326" />
-                    <path d="M28 45 C14 44 8 54 10 60 C18 58 25 53 30 48 Z" fill="#7a5c34" />
-                    <path d="M72 45 C90 38 98 50 96 62 C86 60 76 55 70 48 Z" fill="#5c4326" />
-                    <path d="M72 45 C86 44 92 54 90 60 C82 58 75 53 70 48 Z" fill="#7a5c34" />
-                    <path d="M42 82 L50 96 L58 82 Z" fill="#5c4326" />
-                    <ellipse cx="50" cy="62" rx="20" ry="24" fill="#8a6a3d" />
-                    <ellipse cx="50" cy="68" rx="12" ry="15" fill="#e8dcc2" />
-                    <path d="M36 30 L32 16 L44 26 Z" fill="#5c4326" />
-                    <path d="M64 30 L68 16 L56 26 Z" fill="#5c4326" />
-                    <circle cx="50" cy="38" r="20" fill="#8a6a3d" />
-                    <ellipse cx="50" cy="40" rx="16" ry="15" fill="#c9b087" />
-                    <circle cx="42" cy="38" r="7" fill="#f4e4c1" />
-                    <circle cx="58" cy="38" r="7" fill="#f4e4c1" />
-                    <circle cx="42" cy="38" r="4.2" fill="#1a0f06" />
-                    <circle cx="58" cy="38" r="4.2" fill="#1a0f06" />
-                    <circle cx="43.3" cy="36.6" r="1.1" fill="#fff" />
-                    <circle cx="59.3" cy="36.6" r="1.1" fill="#fff" />
-                    <path d="M47 45 L53 45 L50 52 Z" fill="#b5651d" />
-                    <path d="M44 84 L40 92 M44 84 L44 92 M44 84 L48 90" stroke="#4a3520" stroke-width="1.6" fill="none" stroke-linecap="round" />
-                    <path d="M56 84 L52 90 M56 84 L56 92 M56 84 L60 92" stroke="#4a3520" stroke-width="1.6" fill="none" stroke-linecap="round" />
-                    <rect x="46" y="70" width="10" height="14" rx="1" fill="#e8dcbd" stroke="#3b2712" stroke-width="0.8" transform="rotate(-8 51 77)" />
-                </svg>
+                <div class="owl-courier" id="owlCourier" aria-hidden="true">
+                    <div class="owl-wings"></div>
+                </div>
 
                 <div class="prophet-card crumpled pre-delivery" id="prophetCard">
                     <div class="prophet-masthead">
@@ -410,19 +390,19 @@
             <div class="contact-content">
                 <div class="contact-info">
                     <h3>Let's work together</h3>
-                    <p>I'm always interested in new data visualization projects and opportunities. Feel free to reach out!</p>
+                    <p>I'm always interested in new software engineering projects and opportunities. Feel free to reach out!</p>
                     <div class="contact-methods">
                         <div class="contact-method">
                             <i class="fas fa-envelope"></i>
-                            <span>tanvisun@usc.edu</span>
+                            <a href="mailto:tanvisun@usc.edu">tanvisun@usc.edu</a>
                         </div>
                         <div class="contact-method">
                             <i class="fab fa-github"></i>
-                            <span>github.com/tanvisun</span>
+                            <a href="https://github.com/tanvisun" target="_blank" rel="noopener">github.com/tanvisun</a>
                         </div>
                         <div class="contact-method">
                             <i class="fab fa-linkedin"></i>
-                            <span>linkedin.com/in/tanvi-sawant-55520521b</span>
+                            <a href="https://www.linkedin.com/in/tanvi-sawant-55520521b" target="_blank" rel="noopener">linkedin.com/in/tanvi-sawant-55520521b</a>
                         </div>
                     </div>
                 </div>
@@ -461,7 +441,7 @@
         </div>
     </footer>
 
-    <script src="script.js?v=5"></script>
+    <script src="script.js?v=6"></script>
 
 </body>
 </html>

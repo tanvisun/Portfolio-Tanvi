@@ -454,41 +454,58 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let entranceStarted = false;
 
+    // Don't start the flight until the owl image has arrived (or 4s have passed)
+    const owlReady = new Promise(resolve => {
+        const img = new Image();
+        img.onload = img.onerror = resolve;
+        img.src = 'assets/owl-flap.webp?v=1';
+        setTimeout(resolve, 4000);
+    });
+
     const inkObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting && !entranceStarted) {
                 entranceStarted = true;
                 inkObserver.disconnect();
 
-                // 1. Owl courier swoops in carrying the paper
-                if (owl) owl.classList.add('flying');
-
-                // 2. Paper is "dropped" partway through the flight (still crumpled)
-                setTimeout(() => {
-                    prophetCard.classList.add('delivered');
-                }, 900);
-
-                // 3. Once the owl has cleared, the crumpled ball unfurls flat
-                setTimeout(() => {
-                    prophetCard.classList.add('unfolding');
-                    requestAnimationFrame(() => {
-                        prophetCard.classList.remove('crumpled');
-                    });
-                    if (crumpleAnim && typeof crumpleAnim.beginElement === 'function') {
-                        crumpleAnim.beginElement();
+                owlReady.then(() => {
+                    // 1. Owl swoops in from the distance
+                    if (owl) {
+                        owl.classList.add('flying');
+                        owl.addEventListener('animationend', (ev) => {
+                            if (ev.animationName === 'owl-flight') owl.remove();
+                        });
                     }
-                }, 1500);
 
-                // 4. Headline ink-reveals once the paper has settled flat
-                setTimeout(() => {
-                    prophetCard.classList.add('ink-revealed');
-                    prophetCard.classList.remove('unfolding');
-                }, 2950);
+                    // 2. It hovers and drops the crumpled paper
+                    setTimeout(() => {
+                        prophetCard.classList.add('delivered');
+                    }, 1800);
 
-                // 5. Cursor-tilt only kicks in once everything has settled
-                setTimeout(() => {
-                    prophetCard.dataset.entranceDone = 'true';
-                }, 3400);
+                    // 3. As the owl leaves, the paper unfurls
+                    setTimeout(() => {
+                        prophetCard.classList.add('unfolding');
+                        requestAnimationFrame(() => {
+                            prophetCard.classList.remove('crumpled');
+                        });
+                        if (crumpleAnim && typeof crumpleAnim.beginElement === 'function') {
+                            crumpleAnim.beginElement();
+                        } else if (crumpleAnim) {
+                            crumpleAnim.parentNode.setAttribute('scale', '0');
+                        }
+                    }, 2500);
+
+                    // 4. Headline ink-reveals once the paper has settled flat
+                    setTimeout(() => {
+                        prophetCard.classList.add('ink-revealed');
+                        prophetCard.classList.remove('unfolding', 'pre-delivery', 'delivered');
+                    }, 3950);
+
+                    // 5. Cursor-tilt only kicks in once everything has settled
+                    setTimeout(() => {
+                        prophetCard.dataset.entranceDone = 'true';
+                    }, 4400);
+                });
             }
         });
     }, { threshold: 0.3 });
